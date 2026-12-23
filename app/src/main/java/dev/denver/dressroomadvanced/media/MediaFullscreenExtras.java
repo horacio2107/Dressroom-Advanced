@@ -2498,6 +2498,7 @@ public final class MediaFullscreenExtras {
                                             if (Boolean.TRUE.equals(chain.getArg(0)))
                                                 host.expandedCard = new WeakReference<>(cardView);
                                         }
+                                        cardView.post(() -> MediaCardStyle.apply(cardView));
                                     }
                                     View page =
                                             (View)
