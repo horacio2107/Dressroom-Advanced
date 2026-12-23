@@ -64,6 +64,7 @@ final class EditorExtras {
         if (ShortcutMonochrome.mode(draft) != ShortcutMonochrome.mode(saved)) return;
         if (draft.getInt("stackCards", 3) != saved.getInt("stackCards", 3)) return;
         if (!AodTweaks.same(draft, saved)) return;
+        if (!MediaCardStyle.same(draft, saved)) return;
         if (draft.getInt("lyricsTextSize", 28) != saved.getInt("lyricsTextSize", 28)) return;
         if (!ExtrasPreferences.sameLyricsFont(draft, saved)) return;
         if (draft.getInt(LiveCoverController.SOURCE, LiveCoverController.SOURCE_SPOTIFY_FIRST)
@@ -94,6 +95,7 @@ final class EditorExtras {
         if (ShortcutMonochrome.mode(a) != ShortcutMonochrome.mode(b)) return false;
         return a.getInt("stackCards", 3) == b.getInt("stackCards", 3)
                 && AodTweaks.same(a, b)
+                && MediaCardStyle.same(a, b)
                 && a.getInt("lyricsTextSize", 28) == b.getInt("lyricsTextSize", 28)
                 && ExtrasPreferences.sameLyricsFont(a, b)
                 && a.getInt(LiveCoverController.SOURCE, LiveCoverController.SOURCE_SPOTIFY_FIRST)

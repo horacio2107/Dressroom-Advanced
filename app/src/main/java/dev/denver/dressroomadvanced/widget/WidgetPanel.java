@@ -545,6 +545,41 @@ final class WidgetPanel {
         if (showAodTab) {
             extraToggle(b, str(R.string.extras_fade_widgets_player), MediaWidgetFade.KEY);
         }
+        extraToggle(b, "Custom media card style", MediaCardStyle.KEY);
+        if (b.getBoolean(MediaCardStyle.KEY)) {
+            slider(
+                    "Corner radius",
+                    0,
+                    48,
+                    b.getInt(MediaCardStyle.RADIUS, MediaCardStyle.DEFAULT_RADIUS),
+                    " dp",
+                    (next, value) -> next.putInt(MediaCardStyle.RADIUS, value),
+                    false);
+            slider(
+                    "Tint opacity",
+                    0,
+                    100,
+                    b.getInt(MediaCardStyle.TINT_ALPHA, MediaCardStyle.DEFAULT_TINT_ALPHA),
+                    "%",
+                    (next, value) -> next.putInt(MediaCardStyle.TINT_ALPHA, value),
+                    false);
+            slider(
+                    "Border width",
+                    0,
+                    4,
+                    b.getInt(MediaCardStyle.BORDER_WIDTH, MediaCardStyle.DEFAULT_BORDER_WIDTH),
+                    " dp",
+                    (next, value) -> next.putInt(MediaCardStyle.BORDER_WIDTH, value),
+                    false);
+            slider(
+                    "Border opacity",
+                    0,
+                    100,
+                    b.getInt(MediaCardStyle.BORDER_ALPHA, MediaCardStyle.DEFAULT_BORDER_ALPHA),
+                    "%",
+                    (next, value) -> next.putInt(MediaCardStyle.BORDER_ALPHA, value),
+                    false);
+        }
 
         PanelRows.heading(label(str(R.string.extras_section_lyrics)));
         boolean lyricsEnabled = b.getBoolean("lockscreenLyrics", true);

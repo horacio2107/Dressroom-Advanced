@@ -2727,6 +2727,7 @@ public final class MediaFullscreenExtras {
                 border.setVisibility(View.VISIBLE);
                 border.setAlpha(1f);
             }
+            MediaCardStyle.apply(mediaCard);
         } catch (ReflectiveOperationException | RuntimeException error) {
             DressroomModule.note("Media pill blur restore", error);
         }
