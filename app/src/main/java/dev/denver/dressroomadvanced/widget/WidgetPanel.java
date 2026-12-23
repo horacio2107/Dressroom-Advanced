@@ -563,6 +563,13 @@ final class WidgetPanel {
                     "%",
                     (next, value) -> next.putInt(MediaCardStyle.TINT_ALPHA, value),
                     false);
+            String[] tintColors = {"Black", "White", "Blue", "Green", "Red", "Purple", "Amber"};
+            choice(
+                    "Tint color",
+                    tintColors,
+                    b.getInt(MediaCardStyle.TINT_COLOR, MediaCardStyle.DEFAULT_TINT_COLOR),
+                    (next, value) -> next.putInt(MediaCardStyle.TINT_COLOR, value),
+                    false);
             slider(
                     "Border width",
                     0,
@@ -579,6 +586,31 @@ final class WidgetPanel {
                     "%",
                     (next, value) -> next.putInt(MediaCardStyle.BORDER_ALPHA, value),
                     false);
+            String[] artLayouts = {"Native (Left)", "Hidden"};
+            choice(
+                    "Cover art layout",
+                    artLayouts,
+                    b.getInt(MediaCardStyle.ART_LAYOUT, MediaCardStyle.DEFAULT_ART_LAYOUT),
+                    (next, value) -> next.putInt(MediaCardStyle.ART_LAYOUT, value),
+                    false);
+            if (b.getInt(MediaCardStyle.ART_LAYOUT, MediaCardStyle.DEFAULT_ART_LAYOUT) == 0) {
+                slider(
+                        "Cover art radius",
+                        0,
+                        32,
+                        b.getInt(MediaCardStyle.ART_RADIUS, MediaCardStyle.DEFAULT_ART_RADIUS),
+                        " dp",
+                        (next, value) -> next.putInt(MediaCardStyle.ART_RADIUS, value),
+                        false);
+                slider(
+                        "Cover art scale",
+                        50,
+                        150,
+                        b.getInt(MediaCardStyle.ART_SCALE, MediaCardStyle.DEFAULT_ART_SCALE),
+                        "%",
+                        (next, value) -> next.putInt(MediaCardStyle.ART_SCALE, value),
+                        false);
+            }
         }
 
         PanelRows.heading(label(str(R.string.extras_section_lyrics)));
