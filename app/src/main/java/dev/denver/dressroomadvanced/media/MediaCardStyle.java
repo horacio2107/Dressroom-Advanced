@@ -19,6 +19,13 @@ final class MediaCardStyle {
     static final String ART_RADIUS = "mediaCardArtRadius";
     static final String ART_SCALE = "mediaCardArtScale";
     static final String ART_LAYOUT = "mediaCardArtLayout";
+    static final String DYNAMIC_COLOR = "mediaCardDynamicColor";
+    static final String GRADIENT = "mediaCardGradient";
+    static final String GLOW_ALPHA = "mediaCardGlowAlpha";
+    static final String TEXT_COLOR = "mediaCardTextColor";
+    static final String COMPACT_MODE = "mediaCardCompact";
+    static final String CARD_SCALE = "mediaCardScale";
+    static final String CARD_OFFSET_Y = "mediaCardOffsetY";
 
     static final int DEFAULT_RADIUS = 28;
     static final int DEFAULT_TINT_ALPHA = 0;
@@ -28,6 +35,10 @@ final class MediaCardStyle {
     static final int DEFAULT_ART_RADIUS = 12;
     static final int DEFAULT_ART_SCALE = 100;
     static final int DEFAULT_ART_LAYOUT = 0;
+    static final int DEFAULT_GLOW_ALPHA = 0;
+    static final int DEFAULT_TEXT_COLOR = 0;
+    static final int DEFAULT_CARD_SCALE = 100;
+    static final int DEFAULT_CARD_OFFSET_Y = 0;
 
     static final int[] TINT_COLORS = {
         Color.rgb(0, 0, 0),
@@ -52,6 +63,13 @@ final class MediaCardStyle {
         out.putInt(ART_RADIUS, clamp(input == null ? DEFAULT_ART_RADIUS : input.getInt(ART_RADIUS, DEFAULT_ART_RADIUS), 0, 32));
         out.putInt(ART_SCALE, clamp(input == null ? DEFAULT_ART_SCALE : input.getInt(ART_SCALE, DEFAULT_ART_SCALE), 50, 150));
         out.putInt(ART_LAYOUT, clamp(input == null ? DEFAULT_ART_LAYOUT : input.getInt(ART_LAYOUT, DEFAULT_ART_LAYOUT), 0, 1));
+        out.putBoolean(DYNAMIC_COLOR, input != null && input.getBoolean(DYNAMIC_COLOR));
+        out.putBoolean(GRADIENT, input != null && input.getBoolean(GRADIENT));
+        out.putInt(GLOW_ALPHA, clamp(input == null ? DEFAULT_GLOW_ALPHA : input.getInt(GLOW_ALPHA, DEFAULT_GLOW_ALPHA), 0, 100));
+        out.putInt(TEXT_COLOR, clamp(input == null ? DEFAULT_TEXT_COLOR : input.getInt(TEXT_COLOR, DEFAULT_TEXT_COLOR), 0, 2));
+        out.putBoolean(COMPACT_MODE, input != null && input.getBoolean(COMPACT_MODE));
+        out.putInt(CARD_SCALE, clamp(input == null ? DEFAULT_CARD_SCALE : input.getInt(CARD_SCALE, DEFAULT_CARD_SCALE), 80, 120));
+        out.putInt(CARD_OFFSET_Y, clamp(input == null ? DEFAULT_CARD_OFFSET_Y : input.getInt(CARD_OFFSET_Y, DEFAULT_CARD_OFFSET_Y), -60, 60));
     }
 
     static void write(Bundle b, JSONObject json) throws org.json.JSONException {
@@ -63,6 +81,13 @@ final class MediaCardStyle {
         json.put(ART_RADIUS, b.getInt(ART_RADIUS, DEFAULT_ART_RADIUS));
         json.put(ART_SCALE, b.getInt(ART_SCALE, DEFAULT_ART_SCALE));
         json.put(ART_LAYOUT, b.getInt(ART_LAYOUT, DEFAULT_ART_LAYOUT));
+        json.put(DYNAMIC_COLOR, b.getBoolean(DYNAMIC_COLOR));
+        json.put(GRADIENT, b.getBoolean(GRADIENT));
+        json.put(GLOW_ALPHA, b.getInt(GLOW_ALPHA, DEFAULT_GLOW_ALPHA));
+        json.put(TEXT_COLOR, b.getInt(TEXT_COLOR, DEFAULT_TEXT_COLOR));
+        json.put(COMPACT_MODE, b.getBoolean(COMPACT_MODE));
+        json.put(CARD_SCALE, b.getInt(CARD_SCALE, DEFAULT_CARD_SCALE));
+        json.put(CARD_OFFSET_Y, b.getInt(CARD_OFFSET_Y, DEFAULT_CARD_OFFSET_Y));
     }
 
     static void read(JSONObject json, Bundle b) {
@@ -74,6 +99,13 @@ final class MediaCardStyle {
         b.putInt(ART_RADIUS, clamp(json.optInt(ART_RADIUS, DEFAULT_ART_RADIUS), 0, 32));
         b.putInt(ART_SCALE, clamp(json.optInt(ART_SCALE, DEFAULT_ART_SCALE), 50, 150));
         b.putInt(ART_LAYOUT, clamp(json.optInt(ART_LAYOUT, DEFAULT_ART_LAYOUT), 0, 1));
+        b.putBoolean(DYNAMIC_COLOR, json.optBoolean(DYNAMIC_COLOR));
+        b.putBoolean(GRADIENT, json.optBoolean(GRADIENT));
+        b.putInt(GLOW_ALPHA, clamp(json.optInt(GLOW_ALPHA, DEFAULT_GLOW_ALPHA), 0, 100));
+        b.putInt(TEXT_COLOR, clamp(json.optInt(TEXT_COLOR, DEFAULT_TEXT_COLOR), 0, 2));
+        b.putBoolean(COMPACT_MODE, json.optBoolean(COMPACT_MODE));
+        b.putInt(CARD_SCALE, clamp(json.optInt(CARD_SCALE, DEFAULT_CARD_SCALE), 80, 120));
+        b.putInt(CARD_OFFSET_Y, clamp(json.optInt(CARD_OFFSET_Y, DEFAULT_CARD_OFFSET_Y), -60, 60));
     }
 
     static boolean same(Bundle a, Bundle b) {
@@ -85,7 +117,14 @@ final class MediaCardStyle {
                 && a.getInt(BORDER_ALPHA, DEFAULT_BORDER_ALPHA) == b.getInt(BORDER_ALPHA, DEFAULT_BORDER_ALPHA)
                 && a.getInt(ART_RADIUS, DEFAULT_ART_RADIUS) == b.getInt(ART_RADIUS, DEFAULT_ART_RADIUS)
                 && a.getInt(ART_SCALE, DEFAULT_ART_SCALE) == b.getInt(ART_SCALE, DEFAULT_ART_SCALE)
-                && a.getInt(ART_LAYOUT, DEFAULT_ART_LAYOUT) == b.getInt(ART_LAYOUT, DEFAULT_ART_LAYOUT);
+                && a.getInt(ART_LAYOUT, DEFAULT_ART_LAYOUT) == b.getInt(ART_LAYOUT, DEFAULT_ART_LAYOUT)
+                && a.getBoolean(DYNAMIC_COLOR) == b.getBoolean(DYNAMIC_COLOR)
+                && a.getBoolean(GRADIENT) == b.getBoolean(GRADIENT)
+                && a.getInt(GLOW_ALPHA, DEFAULT_GLOW_ALPHA) == b.getInt(GLOW_ALPHA, DEFAULT_GLOW_ALPHA)
+                && a.getInt(TEXT_COLOR, DEFAULT_TEXT_COLOR) == b.getInt(TEXT_COLOR, DEFAULT_TEXT_COLOR)
+                && a.getBoolean(COMPACT_MODE) == b.getBoolean(COMPACT_MODE)
+                && a.getInt(CARD_SCALE, DEFAULT_CARD_SCALE) == b.getInt(CARD_SCALE, DEFAULT_CARD_SCALE)
+                && a.getInt(CARD_OFFSET_Y, DEFAULT_CARD_OFFSET_Y) == b.getInt(CARD_OFFSET_Y, DEFAULT_CARD_OFFSET_Y);
     }
 
     static void apply(View mediaCard) {
@@ -104,8 +143,24 @@ final class MediaCardStyle {
         int tintAlpha = clamp(extras.getInt(TINT_ALPHA, DEFAULT_TINT_ALPHA), 0, 100);
         int tintIdx = clamp(extras.getInt(TINT_COLOR, DEFAULT_TINT_COLOR), 0, TINT_COLORS.length - 1);
         int baseColor = TINT_COLORS[tintIdx];
+        boolean useGradient = extras.getBoolean(GRADIENT);
+        int glowAlpha = clamp(extras.getInt(GLOW_ALPHA, DEFAULT_GLOW_ALPHA), 0, 100);
+        int textColorMode = clamp(extras.getInt(TEXT_COLOR, DEFAULT_TEXT_COLOR), 0, 2);
+        float cardScale = clamp(extras.getInt(CARD_SCALE, DEFAULT_CARD_SCALE), 80, 120) / 100f;
+        float offsetYPx = dp(context, clamp(extras.getInt(CARD_OFFSET_Y, DEFAULT_CARD_OFFSET_Y), -60, 60));
         int borderDp = clamp(extras.getInt(BORDER_WIDTH, DEFAULT_BORDER_WIDTH), 0, 4);
         int borderAlpha = clamp(extras.getInt(BORDER_ALPHA, DEFAULT_BORDER_ALPHA), 0, 100);
+
+        mediaCard.setScaleX(cardScale);
+        mediaCard.setScaleY(cardScale);
+        mediaCard.setTranslationY(offsetYPx);
+        if (glowAlpha > 0) {
+            mediaCard.setElevation(dp(context, glowAlpha * 0.16f));
+        }
+        if (textColorMode > 0 && mediaCard instanceof android.view.ViewGroup vg) {
+            int fg = textColorMode == 1 ? Color.WHITE : Color.BLACK;
+            tintTextViews(vg, fg);
+        }
 
         try {
             Reflect.call(mediaCard, "setCurrentRadius", radiusPx);
@@ -113,15 +168,22 @@ final class MediaCardStyle {
         }
 
         if (tintAlpha > 0 || borderDp > 0) {
-            GradientDrawable overlay = new GradientDrawable();
-            overlay.setShape(GradientDrawable.RECTANGLE);
-            overlay.setCornerRadius(radiusPx);
+            GradientDrawable overlay;
             int fill = Color.argb(
                     Math.round(tintAlpha * 2.55f),
                     Color.red(baseColor),
                     Color.green(baseColor),
                     Color.blue(baseColor));
-            overlay.setColor(tintAlpha > 0 ? fill : Color.TRANSPARENT);
+            if (useGradient && tintAlpha > 0) {
+                overlay = new GradientDrawable(
+                        GradientDrawable.Orientation.TOP_BOTTOM,
+                        new int[] {Color.TRANSPARENT, fill});
+            } else {
+                overlay = new GradientDrawable();
+                overlay.setColor(tintAlpha > 0 ? fill : Color.TRANSPARENT);
+            }
+            overlay.setShape(GradientDrawable.RECTANGLE);
+            overlay.setCornerRadius(radiusPx);
             if (borderDp > 0) {
                 int strokePx = Math.max(1, Math.round(dp(context, borderDp)));
                 overlay.setStroke(strokePx, Color.argb(Math.round(borderAlpha * 2.55f), 255, 255, 255));
@@ -131,6 +193,17 @@ final class MediaCardStyle {
         } else if (Boolean.TRUE.equals(mediaCard.getTag(OVERLAY_TAG))) {
             mediaCard.setForeground(null);
             mediaCard.setTag(OVERLAY_TAG, null);
+        }
+    }
+
+    private static void tintTextViews(android.view.ViewGroup group, int color) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (child instanceof android.widget.TextView tv) {
+                tv.setTextColor(color);
+            } else if (child instanceof android.view.ViewGroup nested) {
+                tintTextViews(nested, color);
+            }
         }
     }
 

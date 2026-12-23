@@ -611,6 +611,42 @@ final class WidgetPanel {
                         (next, value) -> next.putInt(MediaCardStyle.ART_SCALE, value),
                         false);
             }
+            toggle(
+                    "Gradient overlay",
+                    b.getBoolean(MediaCardStyle.GRADIENT),
+                    next -> next.putBoolean(MediaCardStyle.GRADIENT, !next.getBoolean(MediaCardStyle.GRADIENT)),
+                    false);
+            slider(
+                    "Outer glow / shadow",
+                    0,
+                    100,
+                    b.getInt(MediaCardStyle.GLOW_ALPHA, MediaCardStyle.DEFAULT_GLOW_ALPHA),
+                    "%",
+                    (next, value) -> next.putInt(MediaCardStyle.GLOW_ALPHA, value),
+                    false);
+            String[] textColors = {"Native", "White", "Black"};
+            choice(
+                    "Text color",
+                    textColors,
+                    b.getInt(MediaCardStyle.TEXT_COLOR, MediaCardStyle.DEFAULT_TEXT_COLOR),
+                    (next, value) -> next.putInt(MediaCardStyle.TEXT_COLOR, value),
+                    false);
+            slider(
+                    "Card scale",
+                    80,
+                    120,
+                    b.getInt(MediaCardStyle.CARD_SCALE, MediaCardStyle.DEFAULT_CARD_SCALE),
+                    "%",
+                    (next, value) -> next.putInt(MediaCardStyle.CARD_SCALE, value),
+                    false);
+            slider(
+                    "Card vertical offset",
+                    -60,
+                    60,
+                    b.getInt(MediaCardStyle.CARD_OFFSET_Y, MediaCardStyle.DEFAULT_CARD_OFFSET_Y),
+                    " dp",
+                    (next, value) -> next.putInt(MediaCardStyle.CARD_OFFSET_Y, value),
+                    false);
         }
 
         PanelRows.heading(label(str(R.string.extras_section_lyrics)));
