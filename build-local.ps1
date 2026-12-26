@@ -71,7 +71,10 @@ $generatedManifest = Join-Path $buildRoot 'AndroidManifest.xml'; $manifest.Save(
 $resZip = Join-Path $buildRoot 'res.zip'
 $localeResDir = Join-Path $buildRoot 'locale-res'
 $localeXml = Join-Path $localeResDir 'xml/module_locales.xml'
-Invoke-ProjectTool 'python' @((Join-Path $project 'scripts/check-translations.py'),'--write-locale-config',$localeXml)
+New-Item -ItemType Directory -Force (Split-Path -Parent $localeXml) | Out-Null
+$localeTags = @('en') + @(Get-ChildItem (Join-Path $project 'app/src/main/res') -Directory -Filter 'values-*' | ForEach-Object { ($_.Name -replace '^values-','') -replace '-r','-' })
+$localeEntries = ($localeTags | Sort-Object -Unique | ForEach-Object { "    <locale android:name=""$_""/>" }) -join "`n"
+"<locale-config xmlns:android=""http://schemas.android.com/apk/res/android"">`n$localeEntries`n</locale-config>" | Set-Content -Path $localeXml -Encoding utf8
 $localeZip = Join-Path $buildRoot 'locale-res.zip'
 $baseApk = Join-Path $buildRoot 'unsigned.apk'
 Invoke-ProjectTool (Join-Path $tools 'aapt2.exe') @('compile','--dir',(Join-Path $project 'app/src/main/res'),'-o',$resZip)
